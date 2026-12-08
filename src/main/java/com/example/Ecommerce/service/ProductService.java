@@ -38,4 +38,7 @@ public class ProductService {
     public List<Product> findbyCategoryname(String category){
        return  productRepository.findByCategory(category);
     }
+    public  List<String> finduniqueCategory(){
+        return productRepository.findAllCategory();
+    }
 }

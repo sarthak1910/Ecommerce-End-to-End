@@ -46,6 +46,10 @@ public class ProductController {
     public List<Product> findByCategory(@RequestParam ("categoryName") String category){
         return productService.findbyCategoryname(category);
     }
+    @GetMapping("/category")
+    public List<String> findCategory(){
+        return  productService.finduniqueCategory();
+    }
     
     
 }
