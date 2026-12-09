@@ -6,6 +6,7 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 
 import com.example.Ecommerce.dto.CreateProductRequestDto;
+import com.example.Ecommerce.dto.GetProductDetailResponseDto;
 import com.example.Ecommerce.dto.GetProductResponseDto;
 import com.example.Ecommerce.repositories.CategoryRepository;
 import com.example.Ecommerce.repositories.ProductRepository;
@@ -45,6 +46,19 @@ public class ProductService {
                                           .rating(product.getRating())
                                           .build();
         return responseDto;                                  
+    }
+    public GetProductDetailResponseDto getProductDetailById(Long id){
+        Product product=productRepository.findProductDetailById(id);
+        GetProductDetailResponseDto  responseDto   =GetProductDetailResponseDto.builder()
+                                          .title(product.getTitle())
+                                          .description(product.getDescription())
+                                          .price(product.getPrice())
+                                          .image(product.getImage())
+                                          .rating(product.getRating())
+                                          .category(product.getCategory().getName())
+                                          .build();
+           return  responseDto;                               
+
     }
     public Product createProduct(CreateProductRequestDto requestDto){
         Category category = categoryRepository.findById(requestDto.getCategoryId())

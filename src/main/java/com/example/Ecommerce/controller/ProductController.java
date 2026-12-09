@@ -5,6 +5,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.example.Ecommerce.dto.CreateProductRequestDto;
+import com.example.Ecommerce.dto.GetProductDetailResponseDto;
 import com.example.Ecommerce.dto.GetProductResponseDto;
 import com.example.Ecommerce.schema.Product;
 import com.example.Ecommerce.service.ProductService;
@@ -33,6 +34,10 @@ public class ProductController {
     @GetMapping("/{id}")
     public GetProductResponseDto getProductById(@PathVariable Long id){
         return productService.getProductById(id);
+    }
+    @GetMapping("/{id}/details")
+    public GetProductDetailResponseDto getProductDetailById(@PathVariable Long id){
+        return  productService.getProductDetailById(id);
     }
     @PostMapping 
     public Product createProduct(@RequestBody CreateProductRequestDto requestDto){

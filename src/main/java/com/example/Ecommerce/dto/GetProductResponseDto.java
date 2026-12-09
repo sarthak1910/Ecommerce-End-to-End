@@ -3,13 +3,13 @@ package com.example.Ecommerce.dto;
 import java.math.BigDecimal;
 
 import lombok.AllArgsConstructor;
-import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import lombok.SuperBuilder;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-@Builder
+@SuperBuilder
 public class GetProductResponseDto {
     private String title;
     private String description;
