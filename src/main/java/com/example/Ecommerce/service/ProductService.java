@@ -35,8 +35,16 @@ public class ProductService {
         }
         return  responseDtos;
     }
-    public Product getProductById(Long id){
-        return productRepository.findById(id).orElseThrow(() -> new RuntimeException("Product not found"));
+    public GetProductResponseDto getProductById(Long id){
+        Product product= productRepository.findById(id).orElseThrow(() -> new RuntimeException("Product not found"));
+        GetProductResponseDto responseDto=GetProductResponseDto.builder()
+                                          .title(product.getTitle())
+                                          .description(product.getDescription())
+                                          .price(product.getPrice())
+                                          .image(product.getImage())
+                                          .rating(product.getRating())
+                                          .build();
+        return responseDto;                                  
     }
     public Product createProduct(CreateProductRequestDto requestDto){
         Category category = categoryRepository.findById(requestDto.getCategoryId())
