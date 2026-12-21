@@ -1,9 +1,9 @@
 package com.example.Ecommerce.controller;
 
-
-
 import java.util.List;
 
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -15,30 +15,38 @@ import org.springframework.web.bind.annotation.RestController;
 import com.example.Ecommerce.dto.CreateCategoryRequestDto;
 import com.example.Ecommerce.schema.Category;
 import com.example.Ecommerce.service.CategoryService;
+import com.example.Ecommerce.utils.ApiResponse;
 
 import lombok.RequiredArgsConstructor;
 
-
-@RestController 
+@RestController
 @RequestMapping("/api/category")
 @RequiredArgsConstructor
 public class CategoryController {
     private final CategoryService categoryService;
 
-     @PostMapping
-     public  Category createCategory(@RequestBody CreateCategoryRequestDto categoryRequestDto){
-        return  categoryService.createCategory(categoryRequestDto);
-     }
-     @GetMapping
-     public List<Category> getAllCategory(){
-        return  categoryService.getAllCategory();
-     }
-     @GetMapping("/{id}")
-     public Category getCategoryById(@PathVariable Long id){
-        return categoryService.getCategoryById(id);
-     }
-     @DeleteMapping("/{id}")
-     public  void delete(@PathVariable Long id){
-         categoryService.deleteCategory(id);
-     }
+    @PostMapping
+    public ResponseEntity<ApiResponse<Category>> createCategory(@RequestBody CreateCategoryRequestDto categoryRequestDto) {
+        Category category = categoryService.createCategory(categoryRequestDto);
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(ApiResponse.success(category, "Category created successfully"));
+    }
+
+    @GetMapping
+    public ResponseEntity<ApiResponse<List<Category>>> getAllCategory() {
+        List<Category> categories = categoryService.getAllCategory();
+        return ResponseEntity.ok(ApiResponse.success(categories, "Categories fetched successfully"));
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<ApiResponse<Category>> getCategoryById(@PathVariable Long id) {
+        Category category = categoryService.getCategoryById(id);
+        return ResponseEntity.ok(ApiResponse.success(category, "Category fetched successfully"));
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<ApiResponse<Void>> delete(@PathVariable Long id) {
+        categoryService.deleteCategory(id);
+        return ResponseEntity.ok(ApiResponse.<Void>success(null, "Category deleted successfully"));
+    }
 }
