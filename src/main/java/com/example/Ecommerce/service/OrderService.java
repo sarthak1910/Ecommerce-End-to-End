@@ -30,5 +30,9 @@ public class OrderService {
         Order order=orderRepository.findById(id).orElseThrow(()->new ResourceNotFoundException("Order Not Found"));
         return  orderAdapter.mapToGetOrderResponseDto(order);
     }
+    public  void deleteOrderById(Long id){
+        orderRepository.deleteById(id);
+    }
+
 
 }
